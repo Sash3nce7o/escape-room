@@ -23,5 +23,7 @@ namespace EscapeRoom.Infrastructure.Data.Models
         public string JoinCode { get; set; } = string.Empty;
 
         public DateTime CreatedAt { get; set; }
+
+        public virtual ICollection<TeamMember> Members { get; set; } = new List<TeamMember>();
     }
 }
