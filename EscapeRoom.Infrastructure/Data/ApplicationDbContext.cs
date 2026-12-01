@@ -26,11 +26,13 @@ namespace EscapeRoom.Infrastructure.Data
             modelBuilder.ApplyConfiguration(new GameConfiguration());
             modelBuilder.ApplyConfiguration(new PuzzleConfiguration());
             modelBuilder.ApplyConfiguration(new HintConfiguration());
+            modelBuilder.ApplyConfiguration(new TeamConfiguration());
         }
 
         public DbSet<Category> Categories { get; set; }
         public DbSet<Game> Games { get; set; }
         public DbSet<Puzzle> Puzzles { get; set; }
         public DbSet<Hint> Hints { get; set; }
+        public DbSet<Team> Teams { get; set; }
     }
 }

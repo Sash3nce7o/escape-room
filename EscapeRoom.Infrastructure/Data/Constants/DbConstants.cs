@@ -27,5 +27,11 @@ namespace EscapeRoom.Infrastructure.Data.Constants
         {
             public const int TextMaxLength = 1000;
         }
+
+        public static class TeamConstants
+        {
+            public const int NameMaxLength = 100;
+            public const int JoinCodeMaxLength = 12;
+        }
     }
 }
