@@ -36,7 +36,8 @@ namespace EscapeRoom.Infrastructure.Data.Models
 
         public int Points { get; set; } = 100;
 
-        // Unlock sequence: a correct answer unlocks the puzzle with the next order value.
         public int Order { get; set; }
+
+        public virtual ICollection<Hint> Hints { get; set; } = new List<Hint>();
     }
 }

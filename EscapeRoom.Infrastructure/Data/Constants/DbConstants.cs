@@ -22,5 +22,10 @@ namespace EscapeRoom.Infrastructure.Data.Constants
             public const int QuestionMaxLength = 2000;
             public const int AnswerHashMaxLength = 512;
         }
+
+        public static class HintConstants
+        {
+            public const int TextMaxLength = 1000;
+        }
     }
 }
