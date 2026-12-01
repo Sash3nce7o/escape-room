@@ -35,5 +35,7 @@ namespace EscapeRoom.Infrastructure.Data.Models
         public SessionStatus Status { get; set; } = SessionStatus.Active;
 
         public int CurrentPuzzleOrder { get; set; } = 1;
+
+        public virtual ICollection<PuzzleAttempt> Attempts { get; set; } = new List<PuzzleAttempt>();
     }
 }

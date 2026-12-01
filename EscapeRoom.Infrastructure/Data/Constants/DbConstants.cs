@@ -33,5 +33,10 @@ namespace EscapeRoom.Infrastructure.Data.Constants
             public const int NameMaxLength = 100;
             public const int JoinCodeMaxLength = 12;
         }
+
+        public static class PuzzleAttemptConstants
+        {
+            public const int SubmittedAnswerMaxLength = 500;
+        }
     }
 }
