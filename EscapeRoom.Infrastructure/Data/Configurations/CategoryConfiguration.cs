@@ -16,7 +16,6 @@ namespace EscapeRoom.Infrastructure.Data.Configurations
             builder.Property(c => c.Description)
                    .HasMaxLength(MaxDescriptionLength);
 
-            // Category names are unique — the admin panel uses them for filtering.
             builder.HasIndex(c => c.Name)
                    .IsUnique();
         }

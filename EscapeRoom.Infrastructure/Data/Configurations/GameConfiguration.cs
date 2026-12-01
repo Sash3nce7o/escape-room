@@ -26,19 +26,16 @@ namespace EscapeRoom.Infrastructure.Data.Configurations
             builder.Property(g => g.CreatedAt)
                    .HasDefaultValueSql("GETUTCDATE()");
 
-            // Deleting a category must not delete its games.
             builder.HasOne(g => g.Category)
                    .WithMany(c => c.Games)
                    .HasForeignKey(g => g.CategoryId)
                    .OnDelete(DeleteBehavior.Restrict);
 
-            // Deleting a user must not delete the games they authored.
             builder.HasOne(g => g.Author)
                    .WithMany()
                    .HasForeignKey(g => g.AuthorId)
                    .OnDelete(DeleteBehavior.Restrict);
 
-            // Catalog queries filter by category and published status.
             builder.HasIndex(g => new { g.CategoryId, g.Status });
         }
     }

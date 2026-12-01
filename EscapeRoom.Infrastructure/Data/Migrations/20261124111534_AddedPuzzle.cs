@@ -4,10 +4,8 @@
 
 namespace EscapeRoom.Infrastructure.Data.Migrations
 {
-    /// <inheritdoc />
     public partial class AddedPuzzle : Migration
     {
-        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
@@ -41,7 +39,6 @@ namespace EscapeRoom.Infrastructure.Data.Migrations
                 unique: true);
         }
 
-        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(

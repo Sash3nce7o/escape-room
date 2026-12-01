@@ -21,13 +21,11 @@ namespace EscapeRoom.Infrastructure.Data.Configurations
                    .IsRequired()
                    .HasMaxLength(PuzzleConstants.AnswerHashMaxLength);
 
-            // A puzzle belongs to the game aggregate: deleting the game deletes its puzzles.
             builder.HasOne(p => p.Game)
                    .WithMany(g => g.Puzzles)
                    .HasForeignKey(p => p.GameId)
                    .OnDelete(DeleteBehavior.Cascade);
 
-            // Within one game the unlock order must be unique.
             builder.HasIndex(p => new { p.GameId, p.Order })
                    .IsUnique();
         }
