@@ -37,5 +37,7 @@ namespace EscapeRoom.Infrastructure.Data.Models
         public int CurrentPuzzleOrder { get; set; } = 1;
 
         public virtual ICollection<PuzzleAttempt> Attempts { get; set; } = new List<PuzzleAttempt>();
+
+        public virtual GameResult? Result { get; set; }
     }
 }

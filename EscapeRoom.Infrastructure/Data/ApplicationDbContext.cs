@@ -30,6 +30,7 @@ namespace EscapeRoom.Infrastructure.Data
             modelBuilder.ApplyConfiguration(new TeamMemberConfiguration());
             modelBuilder.ApplyConfiguration(new GameSessionConfiguration());
             modelBuilder.ApplyConfiguration(new PuzzleAttemptConfiguration());
+            modelBuilder.ApplyConfiguration(new GameResultConfiguration());
         }
 
         public DbSet<Category> Categories { get; set; }
@@ -40,5 +41,6 @@ namespace EscapeRoom.Infrastructure.Data
         public DbSet<TeamMember> TeamMembers { get; set; }
         public DbSet<GameSession> GameSessions { get; set; }
         public DbSet<PuzzleAttempt> PuzzleAttempts { get; set; }
+        public DbSet<GameResult> GameResults { get; set; }
     }
 }
