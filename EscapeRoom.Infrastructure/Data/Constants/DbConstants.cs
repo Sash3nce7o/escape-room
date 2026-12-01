@@ -38,5 +38,11 @@ namespace EscapeRoom.Infrastructure.Data.Constants
         {
             public const int SubmittedAnswerMaxLength = 500;
         }
+
+        public static class ReportConstants
+        {
+            public const int TargetIdMaxLength = 450;
+            public const int ReasonMaxLength = 1000;
+        }
     }
 }
