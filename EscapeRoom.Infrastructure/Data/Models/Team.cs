@@ -25,5 +25,7 @@ namespace EscapeRoom.Infrastructure.Data.Models
         public DateTime CreatedAt { get; set; }
 
         public virtual ICollection<TeamMember> Members { get; set; } = new List<TeamMember>();
+
+        public virtual ICollection<GameSession> Sessions { get; set; } = new List<GameSession>();
     }
 }
