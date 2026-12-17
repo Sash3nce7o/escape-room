@@ -77,23 +77,43 @@ export const api = {
   getCategories: () => request('/categories'),
   getGames: (params = {}) => {
     const search = new URLSearchParams();
-
-    if (params.search) {
-      search.set('search', params.search);
-    }
-
-    if (params.categoryId) {
-      search.set('categoryId', params.categoryId);
-    }
-
+    if (params.search) search.set('search', params.search);
+    if (params.categoryId) search.set('categoryId', params.categoryId);
     const query = search.toString();
     return request(`/games${query ? `?${query}` : ''}`);
   },
-  startSession: (gameId, teamId = null) =>
-    request('/sessions', { method: 'POST', body: { gameId, teamId } }),
+  getGame: (id) => request(`/games/${id}`),
+  getMyGames: () => request('/games/mine'),
+  createGame: (payload) => request('/games', { method: 'POST', body: payload }),
+  updateGame: (id, payload) => request(`/games/${id}`, { method: 'PUT', body: payload }),
+  deleteGame: (id) => request(`/games/${id}`, { method: 'DELETE' }),
+  startSession: (payload) => request('/sessions', { method: 'POST', body: payload }),
   getSession: (id) => request(`/sessions/${id}`),
   revealHint: (sessionId, hintId) =>
     request(`/sessions/${sessionId}/hints/${hintId}`, { method: 'POST' }),
   submitAnswer: (sessionId, answer) =>
-    request(`/sessions/${sessionId}/answers`, { method: 'POST', body: { answer } })
+    request(`/sessions/${sessionId}/answers`, { method: 'POST', body: { answer } }),
+  getPuzzles: (gameId) => request(`/puzzles/game/${gameId}`),
+  createPuzzle: (payload) => request('/puzzles', { method: 'POST', body: payload }),
+  updatePuzzle: (id, payload) => request(`/puzzles/${id}`, { method: 'PUT', body: payload }),
+  deletePuzzle: (id) => request(`/puzzles/${id}`, { method: 'DELETE' }),
+  getHints: (puzzleId) => request(`/hints/puzzle/${puzzleId}`),
+  createHint: (payload) => request('/hints', { method: 'POST', body: payload }),
+  updateHint: (id, payload) => request(`/hints/${id}`, { method: 'PUT', body: payload }),
+  deleteHint: (id) => request(`/hints/${id}`, { method: 'DELETE' }),
+  getMyTeams: () => request('/teams/mine'),
+  createTeam: (payload) => request('/teams', { method: 'POST', body: payload }),
+  joinTeam: (payload) => request('/teams/join', { method: 'POST', body: payload }),
+  leaveTeam: (id) => request(`/teams/${id}`, { method: 'DELETE' }),
+  getGlobalLeaderboard: () => request('/leaderboard/global'),
+  getGameLeaderboard: (gameId) => request(`/leaderboard/game/${gameId}`),
+  getMyReports: () => request('/reports/mine'),
+  createReport: (payload) => request('/reports', { method: 'POST', body: payload }),
+  getAdminStats: () => request('/admin/stats'),
+  getAdminGames: () => request('/admin/games'),
+  moderateGame: (id, status) =>
+    request(`/admin/games/${id}/moderate`, { method: 'POST', body: { status } }),
+  getAdminUsers: () => request('/admin/users'),
+  updateUserRole: (id, role) =>
+    request(`/admin/users/${id}/role`, { method: 'POST', body: { role } }),
 };
