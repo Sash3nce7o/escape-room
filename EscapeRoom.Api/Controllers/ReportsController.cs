@@ -52,6 +52,35 @@ namespace EscapeRoom.Api.Controllers
             return Ok(result.Data);
         }
 
+        [HttpGet("all")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> GetAll()
+        {
+            var reports = await reportService.GetAllReportsAsync();
+            return Ok(reports);
+        }
+
+        [HttpPut("{id}/status")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> UpdateStatus(string id, [FromBody] UpdateReportStatusRequest request)
+        {
+            string? userId = GetUserId();
+
+            if (userId == null)
+            {
+                return Unauthorized();
+            }
+
+            var result = await reportService.UpdateReportStatusAsync(id, request.Status, userId);
+
+            if (!result.Succeeded)
+            {
+                return ToErrorResult(result.Errors);
+            }
+
+            return Ok(result.Data);
+        }
+
         private string? GetUserId()
         {
             return User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -66,5 +95,10 @@ namespace EscapeRoom.Api.Controllers
 
             return BadRequest(new { errors });
         }
+    }
+
+    public class UpdateReportStatusRequest
+    {
+        public EscapeRoom.Infrastructure.Data.Enums.ReportStatus Status { get; set; }
     }
 }
