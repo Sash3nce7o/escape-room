@@ -27,7 +27,10 @@ namespace EscapeRoom.Api.Controllers
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(string id)
         {
-            GameSummaryResponse? game = await gameService.GetPublishedGameAsync(id);
+            string? userId = GetUserId();
+            bool isAdmin = User.IsInRole("Admin");
+
+            GameSummaryResponse? game = await gameService.GetGameAsync(id, userId ?? string.Empty, isAdmin);
             return game == null ? NotFound() : Ok(game);
         }
 
