@@ -1,4 +1,7 @@
+using EscapeRoom.Api.Extensions;
 using EscapeRoom.Infrastructure.Data;
+using EscapeRoom.Infrastructure.Data.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +17,10 @@ if (!string.IsNullOrEmpty(dbPassword))
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 
+builder.Services.AddIdentityCore<User>()
+    .AddRoles<IdentityRole>()
+    .AddEntityFrameworkStores<ApplicationDbContext>();
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
@@ -26,5 +33,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+
+await app.SeedDatabaseAsync();
 
 app.Run();

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "c0000000-0000-4000-8000-000000000001",
+    "name": "Mystery",
+    "description": "Detective stories, hidden clues and deduction."
+  },
+  {
+    "id": "c0000000-0000-4000-8000-000000000002",
+    "name": "Adventure",
+    "description": "Ancient ruins, lost treasures and exploration."
+  },
+  {
+    "id": "c0000000-0000-4000-8000-000000000003",
+    "name": "Science Fiction",
+    "description": "Space stations, futuristic technology and survival."
+  }
+]

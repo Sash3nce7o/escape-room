@@ -1,0 +1,92 @@
+[
+  {
+    "id": "b0000000-0000-4000-8000-000000000001",
+    "gameId": "a0000000-0000-4000-8000-000000000001",
+    "title": "The Locked Drawer",
+    "question": "The safe code is the sum of 12 and 15. What is the code?",
+    "answer": "27",
+    "checkType": "Numeric",
+    "points": 100,
+    "order": 1
+  },
+  {
+    "id": "b0000000-0000-4000-8000-000000000002",
+    "gameId": "a0000000-0000-4000-8000-000000000001",
+    "title": "The Secret Code",
+    "question": "What number comes next: 2, 4, 6, 8, ...?",
+    "answer": "10",
+    "checkType": "Numeric",
+    "points": 150,
+    "order": 2
+  },
+  {
+    "id": "b0000000-0000-4000-8000-000000000003",
+    "gameId": "a0000000-0000-4000-8000-000000000001",
+    "title": "The Suspect",
+    "question": "Which suspect was in the library at 9 PM?",
+    "answer": "Mr. Black",
+    "checkType": "CaseInsensitive",
+    "points": 200,
+    "order": 3
+  },
+  {
+    "id": "b0000000-0000-4000-8000-000000000004",
+    "gameId": "a0000000-0000-4000-8000-000000000002",
+    "title": "The Temple Gate",
+    "question": "Which ancient civilization built this temple?",
+    "answer": "Egyptian",
+    "checkType": "CaseInsensitive",
+    "points": 100,
+    "order": 1
+  },
+  {
+    "id": "b0000000-0000-4000-8000-000000000005",
+    "gameId": "a0000000-0000-4000-8000-000000000002",
+    "title": "The Stone Sequence",
+    "question": "Decode the sequence: 3, 9, 27, 81, ...",
+    "answer": "243",
+    "checkType": "Numeric",
+    "points": 150,
+    "order": 2
+  },
+  {
+    "id": "b0000000-0000-4000-8000-000000000006",
+    "gameId": "a0000000-0000-4000-8000-000000000002",
+    "title": "The Hieroglyph Sum",
+    "question": "Add the three hieroglyph numbers: 4, 8 and 15.",
+    "answer": "27",
+    "checkType": "Numeric",
+    "points": 200,
+    "order": 3
+  },
+  {
+    "id": "b0000000-0000-4000-8000-000000000007",
+    "gameId": "a0000000-0000-4000-8000-000000000003",
+    "title": "Oxygen Leak",
+    "question": "Oxygen is at 60%. Each repair restores 10%. How many repairs are needed to reach 100%?",
+    "answer": "4",
+    "checkType": "Numeric",
+    "points": 150,
+    "order": 1
+  },
+  {
+    "id": "b0000000-0000-4000-8000-000000000008",
+    "gameId": "a0000000-0000-4000-8000-000000000003",
+    "title": "Navigation Failure",
+    "question": "Which planet is third from the Sun?",
+    "answer": "Earth",
+    "checkType": "CaseInsensitive",
+    "points": 150,
+    "order": 2
+  },
+  {
+    "id": "b0000000-0000-4000-8000-000000000009",
+    "gameId": "a0000000-0000-4000-8000-000000000003",
+    "title": "Override Code",
+    "question": "Enter the override code: the product of 7 and 8.",
+    "answer": "56",
+    "checkType": "Numeric",
+    "points": 200,
+    "order": 3
+  }
+]

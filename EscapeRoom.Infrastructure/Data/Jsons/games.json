@@ -1,0 +1,38 @@
+[
+  {
+    "id": "a0000000-0000-4000-8000-000000000001",
+    "title": "The Detective's Mystery",
+    "description": "A diamond has disappeared from the locked office. Follow the clues and identify the thief before time runs out.",
+    "coverImageUrl": null,
+    "difficulty": "Easy",
+    "status": "Published",
+    "timeLimitMinutes": 10,
+    "categoryId": "c0000000-0000-4000-8000-000000000001",
+    "authorId": "e0000000-0000-4000-8000-000000000002",
+    "createdAt": "2026-12-01T10:00:00Z"
+  },
+  {
+    "id": "a0000000-0000-4000-8000-000000000002",
+    "title": "The Lost Temple",
+    "description": "An ancient temple hides its final secret behind a series of number and symbol riddles.",
+    "coverImageUrl": null,
+    "difficulty": "Medium",
+    "status": "Published",
+    "timeLimitMinutes": 15,
+    "categoryId": "c0000000-0000-4000-8000-000000000002",
+    "authorId": "e0000000-0000-4000-8000-000000000002",
+    "createdAt": "2026-12-01T10:00:00Z"
+  },
+  {
+    "id": "a0000000-0000-4000-8000-000000000003",
+    "title": "Escape the Spaceship",
+    "description": "The ship is losing oxygen. Restore the systems by solving the override puzzles.",
+    "coverImageUrl": null,
+    "difficulty": "Hard",
+    "status": "Published",
+    "timeLimitMinutes": 20,
+    "categoryId": "c0000000-0000-4000-8000-000000000003",
+    "authorId": "e0000000-0000-4000-8000-000000000002",
+    "createdAt": "2026-12-01T10:00:00Z"
+  }
+]
