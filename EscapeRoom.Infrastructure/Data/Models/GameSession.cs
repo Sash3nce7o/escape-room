@@ -38,6 +38,8 @@ namespace EscapeRoom.Infrastructure.Data.Models
 
         public virtual ICollection<PuzzleAttempt> Attempts { get; set; } = new List<PuzzleAttempt>();
 
+        public virtual ICollection<HintUsage> HintUsages { get; set; } = new List<HintUsage>();
+
         public virtual GameResult? Result { get; set; }
     }
 }

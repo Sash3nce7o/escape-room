@@ -26,5 +26,7 @@ namespace EscapeRoom.Infrastructure.Data.Models
         public int PenaltyPoints { get; set; } = 10;
 
         public int Order { get; set; }
+
+        public virtual ICollection<HintUsage> HintUsages { get; set; } = new List<HintUsage>();
     }
 }
