@@ -2,4 +2,5 @@
   <Project Path="EscapeRoom.Api/EscapeRoom.Api.csproj" />
   <Project Path="EscapeRoom.Core/EscapeRoom.Core.csproj" />
   <Project Path="EscapeRoom.Infrastructure/EscapeRoom.Infrastructure.csproj" />
+  <Project Path="EscapeRoom.Tests/EscapeRoom.Tests.csproj" />
 </Solution>
