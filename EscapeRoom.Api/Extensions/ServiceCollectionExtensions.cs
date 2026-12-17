@@ -2,6 +2,7 @@ using System.Security.Claims;
 using System.Text;
 using EscapeRoom.Core.Contracts;
 using EscapeRoom.Infrastructure.Services;
+using EscapeRoom.Infrastructure.Services.AnswerCheckers;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 
@@ -13,6 +14,11 @@ namespace EscapeRoom.Api.Extensions
         {
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<ITokenProvider, TokenProvider>();
+            services.AddSingleton<IAnswerChecker, ExactMatchAnswerChecker>();
+            services.AddSingleton<IAnswerChecker, CaseInsensitiveAnswerChecker>();
+            services.AddSingleton<IAnswerChecker, NumericAnswerChecker>();
+            services.AddSingleton<IAnswerChecker, NormalizedTextAnswerChecker>();
+            services.AddSingleton<IAnswerCheckerResolver, AnswerCheckerResolver>();
 
             return services;
         }

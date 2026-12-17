@@ -1,10 +1,8 @@
-using System.Globalization;
-using System.Security.Cryptography;
-using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using EscapeRoom.Infrastructure.Data.DTOs;
 using EscapeRoom.Infrastructure.Data.Enums;
+using EscapeRoom.Infrastructure.Services.AnswerCheckers;
 
 namespace EscapeRoom.Infrastructure.Data.Seed
 {
@@ -15,6 +13,14 @@ namespace EscapeRoom.Infrastructure.Data.Seed
             PropertyNameCaseInsensitive = true,
             Converters = { new JsonStringEnumConverter() }
         };
+
+        private static readonly IAnswerCheckerResolver AnswerCheckerResolver = new AnswerCheckerResolver(new IAnswerChecker[]
+        {
+            new ExactMatchAnswerChecker(),
+            new CaseInsensitiveAnswerChecker(),
+            new NumericAnswerChecker(),
+            new NormalizedTextAnswerChecker()
+        });
 
         public static string[] GetRoles()
         {
@@ -48,48 +54,7 @@ namespace EscapeRoom.Infrastructure.Data.Seed
 
         public static string HashAnswer(string answer, AnswerCheckType checkType)
         {
-            string normalized = checkType switch
-            {
-                AnswerCheckType.CaseInsensitive => answer.Trim().ToLowerInvariant(),
-                AnswerCheckType.Numeric => NormalizeNumeric(answer),
-                AnswerCheckType.NormalizedText => NormalizeText(answer),
-                _ => answer.Trim()
-            };
-
-            byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes(normalized));
-            return Convert.ToHexString(hash).ToLowerInvariant();
-        }
-
-        private static string NormalizeNumeric(string answer)
-        {
-            string cleaned = answer.Trim().Replace(',', '.');
-
-            return decimal.TryParse(cleaned, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal value)
-                ? value.ToString(CultureInfo.InvariantCulture)
-                : cleaned;
-        }
-
-        private static string NormalizeText(string answer)
-        {
-            string lower = answer.Trim().ToLowerInvariant();
-            StringBuilder builder = new();
-            bool previousWasSeparator = false;
-
-            foreach (char character in lower)
-            {
-                if (char.IsLetterOrDigit(character))
-                {
-                    builder.Append(character);
-                    previousWasSeparator = false;
-                }
-                else if (!previousWasSeparator)
-                {
-                    builder.Append(' ');
-                    previousWasSeparator = true;
-                }
-            }
-
-            return builder.ToString().Trim();
+            return AnswerCheckerResolver.HashAnswer(answer, checkType);
         }
 
         private static T Read<T>(string fileName)
