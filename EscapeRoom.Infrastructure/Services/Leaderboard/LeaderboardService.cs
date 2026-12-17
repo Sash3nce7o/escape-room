@@ -30,7 +30,7 @@ namespace EscapeRoom.Infrastructure.Services.Leaderboard
                 .GroupBy(r => r.GameSession.PlayerId)
                 .Select(g => new LeaderboardEntry
                 {
-                    UserId = g.Key,
+                    UserId = g.Key!,
                     UserName = g.First().GameSession.Player!.UserName ?? g.First().GameSession.Player!.Email ?? string.Empty,
                     Email = g.First().GameSession.Player!.Email ?? string.Empty,
                     TotalScore = g.Sum(r => r.Score),
@@ -49,7 +49,7 @@ namespace EscapeRoom.Infrastructure.Services.Leaderboard
                 .GroupBy(r => r.GameSession.PlayerId)
                 .Select(g => new LeaderboardEntry
                 {
-                    UserId = g.Key,
+                    UserId = g.Key!,
                     UserName = g.First().GameSession.Player!.UserName ?? g.First().GameSession.Player!.Email ?? string.Empty,
                     Email = g.First().GameSession.Player!.Email ?? string.Empty,
                     TotalScore = g.Sum(r => r.Score),
