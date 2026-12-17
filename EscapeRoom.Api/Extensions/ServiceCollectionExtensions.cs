@@ -14,6 +14,7 @@ namespace EscapeRoom.Api.Extensions
         {
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<ITokenProvider, TokenProvider>();
+            services.AddScoped<IScoringService, ScoringService>();
             services.AddSingleton<IAnswerChecker, ExactMatchAnswerChecker>();
             services.AddSingleton<IAnswerChecker, CaseInsensitiveAnswerChecker>();
             services.AddSingleton<IAnswerChecker, NumericAnswerChecker>();
