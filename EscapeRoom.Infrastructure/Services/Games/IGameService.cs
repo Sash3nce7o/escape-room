@@ -4,7 +4,7 @@ namespace EscapeRoom.Infrastructure.Services.Games
 {
     public interface IGameService
     {
-        Task<List<GameSummaryResponse>> GetPublishedGamesAsync(string? search = null, string? categoryId = null);
+        Task<List<GameSummaryResponse>> GetPublishedGamesAsync(string? search = null, string? categoryId = null, string? difficulty = null);
 
         Task<GameSummaryResponse?> GetPublishedGameAsync(string gameId);
 

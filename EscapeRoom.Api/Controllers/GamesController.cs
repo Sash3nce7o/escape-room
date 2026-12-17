@@ -18,9 +18,9 @@ namespace EscapeRoom.Api.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetPublished([FromQuery] string? search, [FromQuery] string? categoryId)
+        public async Task<IActionResult> GetPublished([FromQuery] string? search, [FromQuery] string? categoryId, [FromQuery] string? difficulty)
         {
-            List<GameSummaryResponse> games = await gameService.GetPublishedGamesAsync(search, categoryId);
+            List<GameSummaryResponse> games = await gameService.GetPublishedGamesAsync(search, categoryId, difficulty);
             return Ok(games);
         }
 
