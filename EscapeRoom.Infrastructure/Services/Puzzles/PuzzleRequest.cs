@@ -16,8 +16,8 @@ namespace EscapeRoom.Infrastructure.Services.Puzzles
         [MaxLength(PuzzleConstants.QuestionMaxLength)]
         public string Question { get; set; } = string.Empty;
 
-        [Required]
-        public string Answer { get; set; } = string.Empty;
+        [MaxLength(PuzzleConstants.AnswerHashMaxLength)]
+        public string? Answer { get; set; }
 
         [EnumDataType(typeof(EscapeRoom.Infrastructure.Data.Enums.AnswerCheckType))]
         public EscapeRoom.Infrastructure.Data.Enums.AnswerCheckType CheckType { get; set; }
