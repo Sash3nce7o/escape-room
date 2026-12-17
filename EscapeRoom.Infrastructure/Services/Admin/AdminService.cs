@@ -108,8 +108,28 @@ namespace EscapeRoom.Infrastructure.Services.Admin
             }
 
             var currentRoles = await userManager.GetRolesAsync(user);
-            await userManager.RemoveFromRolesAsync(user, currentRoles);
-            await userManager.AddToRoleAsync(user, role);
+
+            if (currentRoles.Count > 0)
+            {
+                IdentityResult removeResult = await userManager.RemoveFromRolesAsync(user, currentRoles);
+
+                if (!removeResult.Succeeded)
+                {
+                    return ServiceResult<bool>.Failure(removeResult.Errors.Select(e => e.Description).ToArray());
+                }
+            }
+
+            if (!await roleManager.RoleExistsAsync(role))
+            {
+                return ServiceResult<bool>.Failure($"Role '{role}' does not exist.");
+            }
+
+            IdentityResult addResult = await userManager.AddToRoleAsync(user, role);
+
+            if (!addResult.Succeeded)
+            {
+                return ServiceResult<bool>.Failure(addResult.Errors.Select(e => e.Description).ToArray());
+            }
 
             return ServiceResult<bool>.Success(true);
         }
