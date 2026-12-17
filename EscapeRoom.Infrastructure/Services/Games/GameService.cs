@@ -69,6 +69,25 @@ namespace EscapeRoom.Infrastructure.Services.Games
                 .FirstOrDefaultAsync();
         }
 
+        public async Task<GameSummaryResponse?> GetGameAsync(string gameId, string userId, bool isAdmin)
+        {
+            var game = await db.Games
+                .AsNoTracking()
+                .FirstOrDefaultAsync(g => g.Id == gameId);
+
+            if (game == null)
+            {
+                return null;
+            }
+
+            if (game.Status != GameStatus.Published && !isAdmin && game.AuthorId != userId)
+            {
+                return null;
+            }
+
+            return SummaryProjection.Compile()(game);
+        }
+
         public async Task<List<GameSummaryResponse>> GetGamesByAuthorAsync(string authorId)
         {
             return await db.Games

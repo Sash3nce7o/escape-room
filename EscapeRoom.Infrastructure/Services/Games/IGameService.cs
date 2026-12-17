@@ -8,6 +8,8 @@ namespace EscapeRoom.Infrastructure.Services.Games
 
         Task<GameSummaryResponse?> GetPublishedGameAsync(string gameId);
 
+        Task<GameSummaryResponse?> GetGameAsync(string gameId, string userId, bool isAdmin);
+
         Task<List<GameSummaryResponse>> GetGamesByAuthorAsync(string authorId);
 
         Task<ServiceResult<GameSummaryResponse>> CreateGameAsync(GameRequest request, string authorId);
