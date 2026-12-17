@@ -27,12 +27,7 @@ namespace EscapeRoom.Infrastructure.Services.Hints
                 return new List<HintResponse>();
             }
 
-            if (!isAdmin && puzzle.Game.Status != GameStatus.Published)
-            {
-                return new List<HintResponse>();
-            }
-
-            if (!isAdmin && puzzle.Game.AuthorId != userId)
+            if (!isAdmin && puzzle.Game.Status != GameStatus.Published && puzzle.Game.AuthorId != userId)
             {
                 return new List<HintResponse>();
             }
@@ -64,6 +59,11 @@ namespace EscapeRoom.Infrastructure.Services.Hints
                 return ServiceResult<HintResponse>.Failure("You can only manage your own games.");
             }
 
+            if (await db.Hints.AnyAsync(h => h.PuzzleId == puzzleId && h.Order == request.Order))
+            {
+                return ServiceResult<HintResponse>.Failure("A hint with this order already exists.");
+            }
+
             var hint = new Hint
             {
                 PuzzleId = puzzleId,
@@ -92,6 +92,11 @@ namespace EscapeRoom.Infrastructure.Services.Hints
                 return ServiceResult<HintResponse>.Failure("You can only manage your own games.");
             }
 
+            if (await db.Hints.AnyAsync(h => h.PuzzleId == hint.PuzzleId && h.Order == request.Order && h.Id != hintId))
+            {
+                return ServiceResult<HintResponse>.Failure("A hint with this order already exists.");
+            }
+
             hint.Text = request.Text.Trim();
             hint.PenaltyPoints = request.PenaltyPoints;
             hint.Order = request.Order;
@@ -113,6 +118,11 @@ namespace EscapeRoom.Infrastructure.Services.Hints
             if (!isAdmin && hint.Puzzle.Game.AuthorId != userId)
             {
                 return ServiceResult<bool>.Failure("You can only manage your own games.");
+            }
+
+            if (await db.HintUsages.AnyAsync(u => u.HintId == hintId))
+            {
+                return ServiceResult<bool>.Failure("Hint has been used and cannot be deleted.");
             }
 
             db.Hints.Remove(hint);

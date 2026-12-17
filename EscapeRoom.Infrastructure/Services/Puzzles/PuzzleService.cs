@@ -30,12 +30,7 @@ namespace EscapeRoom.Infrastructure.Services.Puzzles
                 return new List<PuzzleResponse>();
             }
 
-            if (!isAdmin && game.Status != GameStatus.Published)
-            {
-                return new List<PuzzleResponse>();
-            }
-
-            if (!isAdmin && game.AuthorId != userId)
+            if (!isAdmin && game.Status != GameStatus.Published && game.AuthorId != userId)
             {
                 return new List<PuzzleResponse>();
             }
@@ -77,12 +72,22 @@ namespace EscapeRoom.Infrastructure.Services.Puzzles
                 return ServiceResult<PuzzleResponse>.Failure("You can only manage your own games.");
             }
 
+            if (string.IsNullOrWhiteSpace(request.Answer))
+            {
+                return ServiceResult<PuzzleResponse>.Failure("Answer is required.");
+            }
+
+            if (await db.Puzzles.AnyAsync(p => p.GameId == gameId && p.Order == request.Order))
+            {
+                return ServiceResult<PuzzleResponse>.Failure("A puzzle with this order already exists.");
+            }
+
             var puzzle = new Puzzle
             {
                 GameId = gameId,
                 Title = request.Title.Trim(),
                 Question = request.Question.Trim(),
-                AnswerHash = answerCheckerResolver.HashAnswer(request.Answer, request.CheckType),
+                AnswerHash = answerCheckerResolver.HashAnswer(request.Answer!, request.CheckType),
                 CheckType = request.CheckType,
                 Points = request.Points,
                 Order = request.Order
@@ -110,9 +115,19 @@ namespace EscapeRoom.Infrastructure.Services.Puzzles
                 return ServiceResult<PuzzleResponse>.Failure("You can only manage your own games.");
             }
 
+            if (await db.Puzzles.AnyAsync(p => p.GameId == puzzle.GameId && p.Order == request.Order && p.Id != puzzleId))
+            {
+                return ServiceResult<PuzzleResponse>.Failure("A puzzle with this order already exists.");
+            }
+
             puzzle.Title = request.Title.Trim();
             puzzle.Question = request.Question.Trim();
-            puzzle.AnswerHash = answerCheckerResolver.HashAnswer(request.Answer, request.CheckType);
+
+            if (!string.IsNullOrWhiteSpace(request.Answer))
+            {
+                puzzle.AnswerHash = answerCheckerResolver.HashAnswer(request.Answer!, request.CheckType);
+            }
+
             puzzle.CheckType = request.CheckType;
             puzzle.Points = request.Points;
             puzzle.Order = request.Order;
@@ -136,6 +151,11 @@ namespace EscapeRoom.Infrastructure.Services.Puzzles
             if (!isAdmin && game?.AuthorId != userId)
             {
                 return ServiceResult<bool>.Failure("You can only manage your own games.");
+            }
+
+            if (await db.PuzzleAttempts.AnyAsync(a => a.PuzzleId == puzzleId))
+            {
+                return ServiceResult<bool>.Failure("Puzzle has attempts and cannot be deleted.");
             }
 
             db.Puzzles.Remove(puzzle);
