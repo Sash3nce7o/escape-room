@@ -3,7 +3,9 @@ using System.Text;
 using EscapeRoom.Core.Contracts;
 using EscapeRoom.Infrastructure.Services;
 using EscapeRoom.Infrastructure.Services.AnswerCheckers;
+using EscapeRoom.Infrastructure.Services.Categories;
 using EscapeRoom.Infrastructure.Services.GameSessions;
+using EscapeRoom.Infrastructure.Services.Games;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 
@@ -18,6 +20,8 @@ namespace EscapeRoom.Api.Extensions
             services.AddScoped<IScoringService, ScoringService>();
             services.AddSingleton(TimeProvider.System);
             services.AddScoped<IGameSessionService, GameSessionService>();
+            services.AddScoped<IGameService, GameService>();
+            services.AddScoped<ICategoryService, CategoryService>();
             services.AddSingleton<IAnswerChecker, ExactMatchAnswerChecker>();
             services.AddSingleton<IAnswerChecker, CaseInsensitiveAnswerChecker>();
             services.AddSingleton<IAnswerChecker, NumericAnswerChecker>();
@@ -54,6 +58,24 @@ namespace EscapeRoom.Api.Extensions
                     NameClaimType = ClaimTypes.Name,
                     RoleClaimType = ClaimTypes.Role
                 };
+            });
+
+            return services;
+        }
+
+        public static IServiceCollection AddCorsConfiguration(this IServiceCollection services, IConfiguration configuration)
+        {
+            string[] origins = configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
+                ?? new[] { "http://localhost:5173" };
+
+            services.AddCors(options =>
+            {
+                options.AddPolicy("Client", policy =>
+                {
+                    policy.WithOrigins(origins)
+                        .AllowAnyHeader()
+                        .AllowAnyMethod();
+                });
             });
 
             return services;

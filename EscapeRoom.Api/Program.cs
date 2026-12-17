@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using EscapeRoom.Api.Extensions;
 using EscapeRoom.Infrastructure.Data;
 using EscapeRoom.Infrastructure.Data.Models;
@@ -23,8 +24,10 @@ builder.Services.AddIdentityCore<User>()
 
 builder.Services.AddApplicationServices();
 builder.Services.AddJwtAuthentication(builder.Configuration);
+builder.Services.AddCorsConfiguration(builder.Configuration);
 builder.Services.AddAuthorization();
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
@@ -35,6 +38,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors("Client");
 
 app.UseAuthentication();
 app.UseAuthorization();
