@@ -37,7 +37,7 @@ namespace EscapeRoom.Infrastructure.Services.Games
 
         private DateTime UtcNow => timeProvider.GetUtcNow().UtcDateTime;
 
-        public async Task<List<GameSummaryResponse>> GetPublishedGamesAsync(string? search = null, string? categoryId = null)
+        public async Task<List<GameSummaryResponse>> GetPublishedGamesAsync(string? search = null, string? categoryId = null, string? difficulty = null)
         {
             IQueryable<Game> query = db.Games
                 .AsNoTracking()
@@ -52,6 +52,11 @@ namespace EscapeRoom.Infrastructure.Services.Games
             if (!string.IsNullOrWhiteSpace(categoryId))
             {
                 query = query.Where(game => game.CategoryId == categoryId);
+            }
+
+            if (Enum.TryParse<Difficulty>(difficulty, true, out Difficulty difficultyValue))
+            {
+                query = query.Where(game => game.Difficulty == difficultyValue);
             }
 
             return await query
@@ -71,21 +76,12 @@ namespace EscapeRoom.Infrastructure.Services.Games
 
         public async Task<GameSummaryResponse?> GetGameAsync(string gameId, string userId, bool isAdmin)
         {
-            var game = await db.Games
+            return await db.Games
                 .AsNoTracking()
-                .FirstOrDefaultAsync(g => g.Id == gameId);
-
-            if (game == null)
-            {
-                return null;
-            }
-
-            if (game.Status != GameStatus.Published && !isAdmin && game.AuthorId != userId)
-            {
-                return null;
-            }
-
-            return SummaryProjection.Compile()(game);
+                .Where(game => game.Id == gameId &&
+                    (game.Status == GameStatus.Published || isAdmin || game.AuthorId == userId))
+                .Select(SummaryProjection)
+                .FirstOrDefaultAsync();
         }
 
         public async Task<List<GameSummaryResponse>> GetGamesByAuthorAsync(string authorId)
