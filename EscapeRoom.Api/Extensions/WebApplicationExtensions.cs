@@ -70,13 +70,16 @@ namespace EscapeRoom.Api.Extensions
 
             foreach (GameSeedDTO dto in SeedDataProvider.GetGames())
             {
-                if (!db.Games.Any(g => g.Id == dto.Id))
+                Game? game = await db.Games.FindAsync(dto.Id);
+
+                if (game == null)
                 {
                     db.Games.Add(new Game
                     {
                         Id = dto.Id,
                         Title = dto.Title,
                         Description = dto.Description,
+                        Story = dto.Story,
                         CoverImageUrl = dto.CoverImageUrl,
                         Difficulty = dto.Difficulty,
                         Status = dto.Status,
@@ -85,6 +88,11 @@ namespace EscapeRoom.Api.Extensions
                         AuthorId = dto.AuthorId,
                         CreatedAt = dto.CreatedAt
                     });
+                }
+                else
+                {
+                    // Keep the story of seeded games in sync with games.json.
+                    game.Story = dto.Story;
                 }
             }
 
@@ -112,7 +120,9 @@ namespace EscapeRoom.Api.Extensions
 
             foreach (HintSeedDTO dto in SeedDataProvider.GetHints())
             {
-                if (!db.Hints.Any(h => h.Id == dto.Id))
+                Hint? hint = await db.Hints.FindAsync(dto.Id);
+
+                if (hint == null)
                 {
                     db.Hints.Add(new Hint
                     {
@@ -122,6 +132,13 @@ namespace EscapeRoom.Api.Extensions
                         PenaltyPoints = dto.PenaltyPoints,
                         Order = dto.Order
                     });
+                }
+                else
+                {
+                    // Keep seeded hint text in sync so hints point back to the story.
+                    hint.Text = dto.Text;
+                    hint.PenaltyPoints = dto.PenaltyPoints;
+                    hint.Order = dto.Order;
                 }
             }
 

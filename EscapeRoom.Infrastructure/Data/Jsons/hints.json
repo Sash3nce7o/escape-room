@@ -2,63 +2,63 @@
   {
     "id": "d0000000-0000-4000-8000-000000000001",
     "puzzleId": "b0000000-0000-4000-8000-000000000001",
-    "text": "Add ten to fifteen, then add two.",
+    "text": "Re-read the thief's note in the story — it names the twelve diamonds and fifteen rubies.",
     "penaltyPoints": 10,
     "order": 1
   },
   {
     "id": "d0000000-0000-4000-8000-000000000002",
     "puzzleId": "b0000000-0000-4000-8000-000000000002",
-    "text": "Look at the difference between consecutive numbers.",
+    "text": "The security log in the story shows the visitor pattern: 2, 4, 6, 8...",
     "penaltyPoints": 15,
     "order": 1
   },
   {
     "id": "d0000000-0000-4000-8000-000000000003",
     "puzzleId": "b0000000-0000-4000-8000-000000000003",
-    "text": "Check the note beside the drawer.",
+    "text": "The butler's testimony in the story names the suspect.",
     "penaltyPoints": 20,
     "order": 1
   },
   {
     "id": "d0000000-0000-4000-8000-000000000004",
     "puzzleId": "b0000000-0000-4000-8000-000000000004",
-    "text": "The walls are covered in hieroglyphs.",
+    "text": "The carvings above the temple gate give it away.",
     "penaltyPoints": 10,
     "order": 1
   },
   {
     "id": "d0000000-0000-4000-8000-000000000005",
     "puzzleId": "b0000000-0000-4000-8000-000000000005",
-    "text": "Each number is multiplied by three.",
+    "text": "The stone tablet in the story lists the sacred sequence.",
     "penaltyPoints": 15,
     "order": 1
   },
   {
     "id": "d0000000-0000-4000-8000-000000000006",
     "puzzleId": "b0000000-0000-4000-8000-000000000006",
-    "text": "Add the numbers one by one.",
+    "text": "The three glowing hieroglyphs are described in the story.",
     "penaltyPoints": 20,
     "order": 1
   },
   {
     "id": "d0000000-0000-4000-8000-000000000007",
     "puzzleId": "b0000000-0000-4000-8000-000000000007",
-    "text": "Each repair adds ten percent.",
+    "text": "The manual in the story says each repair restores ten percent.",
     "penaltyPoints": 15,
     "order": 1
   },
   {
     "id": "d0000000-0000-4000-8000-000000000008",
     "puzzleId": "b0000000-0000-4000-8000-000000000008",
-    "text": "Mercury and Venus come first.",
+    "text": "The navigation computer is locked on the third planet from the Sun.",
     "penaltyPoints": 15,
     "order": 1
   },
   {
     "id": "d0000000-0000-4000-8000-000000000009",
     "puzzleId": "b0000000-0000-4000-8000-000000000009",
-    "text": "Seven times eight is close to sixty.",
+    "text": "The blinking message on the override panel gives the formula.",
     "penaltyPoints": 20,
     "order": 1
   }
