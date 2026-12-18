@@ -318,12 +318,20 @@ namespace EscapeRoom.Infrastructure.Services.GameSessions
             return result;
         }
 
+        private static DateTime AsUtc(DateTime value) =>
+            value.Kind == DateTimeKind.Utc ? value : DateTime.SpecifyKind(value, DateTimeKind.Utc);
+
+        private static DateTime? AsUtc(DateTime? value) => value.HasValue ? AsUtc(value.Value) : null;
+
         private SessionResponse BuildSessionResponse(GameSession session, Game game, List<string> usedHintIds)
         {
             List<Puzzle> orderedPuzzles = game.Puzzles.OrderBy(puzzle => puzzle.Order).ToList();
             Puzzle? currentPuzzle = session.Status == SessionStatus.Active
                 ? orderedPuzzles.FirstOrDefault(puzzle => puzzle.Order == session.CurrentPuzzleOrder)
                 : null;
+
+            DateTime startedAtUtc = AsUtc(session.StartedAt);
+            DateTime? finishedAtUtc = AsUtc(session.FinishedAt);
 
             SessionResponse response = new()
             {
@@ -334,9 +342,9 @@ namespace EscapeRoom.Infrastructure.Services.GameSessions
                 Status = session.Status,
                 CurrentPuzzleOrder = session.CurrentPuzzleOrder,
                 TotalPuzzles = orderedPuzzles.Count,
-                StartedAt = session.StartedAt,
-                FinishedAt = session.FinishedAt,
-                ExpiresAt = game.TimeLimitMinutes > 0 ? session.StartedAt.AddMinutes(game.TimeLimitMinutes) : null,
+                StartedAt = startedAtUtc,
+                FinishedAt = finishedAtUtc,
+                ExpiresAt = game.TimeLimitMinutes > 0 ? startedAtUtc.AddMinutes(game.TimeLimitMinutes) : null,
                 Score = session.Result?.Score,
                 HintsUsed = session.Result?.HintsUsed,
                 CompletionTimeSeconds = session.Result?.CompletionTimeSeconds
