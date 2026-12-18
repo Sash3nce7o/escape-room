@@ -14,6 +14,9 @@ namespace EscapeRoom.Infrastructure.Data.DTOs
         [JsonPropertyName("description")]
         public string Description { get; set; } = string.Empty;
 
+        [JsonPropertyName("story")]
+        public string? Story { get; set; }
+
         [JsonPropertyName("coverImageUrl")]
         public string? CoverImageUrl { get; set; }
 

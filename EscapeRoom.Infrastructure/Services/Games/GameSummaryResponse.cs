@@ -10,6 +10,8 @@ namespace EscapeRoom.Infrastructure.Services.Games
 
         public string Description { get; set; } = string.Empty;
 
+        public string? Story { get; set; }
+
         public string? CoverImageUrl { get; set; }
 
         public Difficulty Difficulty { get; set; }

@@ -14,6 +14,7 @@ namespace EscapeRoom.Infrastructure.Services.Games
             Id = game.Id,
             Title = game.Title,
             Description = game.Description,
+            Story = game.Story,
             CoverImageUrl = game.CoverImageUrl,
             Difficulty = game.Difficulty,
             Status = game.Status,
@@ -117,6 +118,7 @@ namespace EscapeRoom.Infrastructure.Services.Games
             {
                 Title = request.Title.Trim(),
                 Description = request.Description.Trim(),
+                Story = string.IsNullOrWhiteSpace(request.Story) ? null : request.Story.Trim(),
                 CoverImageUrl = string.IsNullOrWhiteSpace(request.CoverImageUrl) ? null : request.CoverImageUrl.Trim(),
                 Difficulty = request.Difficulty,
                 Status = request.Status,
@@ -161,6 +163,7 @@ namespace EscapeRoom.Infrastructure.Services.Games
 
             game.Title = request.Title.Trim();
             game.Description = request.Description.Trim();
+            game.Story = string.IsNullOrWhiteSpace(request.Story) ? null : request.Story.Trim();
             game.CoverImageUrl = string.IsNullOrWhiteSpace(request.CoverImageUrl) ? null : request.CoverImageUrl.Trim();
             game.Difficulty = request.Difficulty;
             game.Status = request.Status;

@@ -17,6 +17,9 @@ namespace EscapeRoom.Infrastructure.Data.Configurations
                    .IsRequired()
                    .HasMaxLength(MaxDescriptionLength);
 
+            builder.Property(g => g.Story)
+                   .HasMaxLength(MaxDescriptionLength);
+
             builder.Property(g => g.CoverImageUrl)
                    .HasMaxLength(GameConstants.CoverUrlMaxLength);
 

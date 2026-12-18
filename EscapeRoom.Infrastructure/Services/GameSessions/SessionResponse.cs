@@ -10,6 +10,8 @@ namespace EscapeRoom.Infrastructure.Services.GameSessions
 
         public string GameTitle { get; set; } = string.Empty;
 
+        public string GameStory { get; set; } = string.Empty;
+
         public SessionStatus Status { get; set; }
 
         public int CurrentPuzzleOrder { get; set; }

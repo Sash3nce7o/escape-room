@@ -330,6 +330,7 @@ namespace EscapeRoom.Infrastructure.Services.GameSessions
                 Id = session.Id,
                 GameId = session.GameId,
                 GameTitle = game.Title,
+                GameStory = game.Story ?? string.Empty,
                 Status = session.Status,
                 CurrentPuzzleOrder = session.CurrentPuzzleOrder,
                 TotalPuzzles = orderedPuzzles.Count,

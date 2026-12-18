@@ -24,6 +24,9 @@ namespace EscapeRoom.Infrastructure.Data.Models
         [MaxLength(MaxDescriptionLength)]
         public string Description { get; set; } = string.Empty;
 
+        [MaxLength(MaxDescriptionLength)]
+        public string? Story { get; set; }
+
         [MaxLength(GameConstants.CoverUrlMaxLength)]
         public string? CoverImageUrl { get; set; }
 

@@ -77,6 +77,10 @@ namespace EscapeRoom.Infrastructure.Data.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
+                    b.Property<string>("Story")
+                        .HasMaxLength(2500)
+                        .HasColumnType("nvarchar(2500)");
+
                     b.Property<int>("TimeLimitMinutes")
                         .HasColumnType("int");
 

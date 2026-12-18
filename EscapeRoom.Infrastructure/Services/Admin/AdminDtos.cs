@@ -10,6 +10,8 @@ namespace EscapeRoom.Infrastructure.Services.Admin
 
         public string Description { get; set; } = string.Empty;
 
+        public string? Story { get; set; }
+
         public GameStatus Status { get; set; }
 
         public string AuthorId { get; set; } = string.Empty;

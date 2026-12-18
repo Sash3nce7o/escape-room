@@ -55,6 +55,7 @@ namespace EscapeRoom.Infrastructure.Services.Admin
                     Id = g.Id,
                     Title = g.Title,
                     Description = g.Description,
+                    Story = g.Story,
                     Status = g.Status,
                     AuthorId = g.AuthorId,
                     AuthorEmail = g.Author.Email ?? string.Empty,
